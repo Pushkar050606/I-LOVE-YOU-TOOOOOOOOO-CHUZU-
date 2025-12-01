@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Surprise&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#0b0b10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card:#111217;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent:#e63946;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text:#ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(180deg,#07070a 0%, #0d0d12 60%, #1b1320 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Center container */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.container{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width:900px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-sizing:border-box;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Modal / popup */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.popup {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform:translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:transform .5s cubic-bezier(.2,.8,.2,1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Rose button: accessible, large tap target */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rose-btn{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:inline-grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>place-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:220px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:220px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.03), rgba(0,0,0,0.15));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 6px solid rgba(255,255,255,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 8px 30px rgba(0,0,0,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow:visible;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>touch-action: manipulation;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rose-btn:active { transform: scale(.98); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* SVG rose scales in slightly on load for gentle effect */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rose-svg{ width:140px; height:140px; transition: transform .45s ease; transform-origin:center;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.rose-btn:hover .rose-svg, .rose-btn:focus .rose-svg { transform: scale(1.05); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* The message that will pop out */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.message {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:2.2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateY(12px) scale(.95);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: transform .35s cubic-bezier(.2,.9,.25,1), opacity .35s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.message.show {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateY(-6px) scale(1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* small instruction */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hint { font-size:0.9rem; opacity:0.7; margin-top:6px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* blooming petals animation when clicked */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes petal-pop {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0% { transform: translateY(0) scale(1); opacity:1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>60% { transform: translateY(-18px) scale(1.06); opacity:1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>100% { transform: translateY(-28px) scale(1.0); opacity:0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.petal-pop {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>animation: petal-pop .9s cubic-bezier(.2,.9,.3,1) forwards;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* responsive adjustments */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width:520px){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rose-btn{ width:180px; height:180px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.rose-svg{ width:120px; height:120px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.message{ font-size:1.6rem; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container" role="main"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="popup" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="rose-btn" id="roseBtn" aria-label="Rose — tap to reveal message"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Inline simplified rose SVG (self-contained, no external resources) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg class="rose-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- circle background --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;defs&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;radialGradient id="g" cx="30%" cy="25%" r="70%"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;stop offset="0%" stop-color="#ff6b8a"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;stop offset="60%" stop-color="#e63946"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;stop offset="100%" stop-color="#b31f2e"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/radialGradient&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/defs&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- stylized rose bloom --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;path d="M32 12c-6 0-8 5-8 5s-3 4 3 7 8-1 8-1 2 4 6 2 4-5 2-9-7-4-11-4z" fill="url(#g)"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;path d="M22 26c-3 1-5 4-5 7 0 6 7 8 12 8s8-2 8-2" fill="#7b0d18" opacity=".8"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- stem --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;path d="M36 36c0 5-1 8-1 12-0.3 3-3 3.5-3.5 3.5S28 51 28 51s-1-8 0-13c0.6-2 1.6-4 2.8-5.3" fill="#0b5e24"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message" class="message" aria-hidden="true"&gt;I Love You ❤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hint"&gt;Tap the rose&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>(function(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btn = document.getElementById('roseBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const message = document.getElementById('message');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let shown = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Function to show the message with small petal animation</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function reveal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (shown) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>shown = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// show text for a11y: set aria-hidden false and add class</p>
+<p class="p1"><span class="Apple-converted-space">      </span>message.setAttribute('aria-hidden','false');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>message.classList.add('show');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// create ephemeral petal elements to float up</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i=0;i&lt;6;i++){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const petal = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.className = 'petal-pop';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// randomize small shapes using inline svg inside div</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.innerHTML = '&lt;svg width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"&gt;&lt;path d="M12 2c2 1 4 3 4 6 0 3-3 5-4 7-1-2-4-4-4-7 0-3 2-5 4-6z" fill="#ff7a8a" /&gt;&lt;/svg&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// random starting position within the rose button area</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rect = btn.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.style.left = (rect.left + rect.width/2 - 20 + (Math.random()*80-40)) + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.style.top<span class="Apple-converted-space">  </span>= (rect.top + rect.height/2 - 20 + (Math.random()*40-20)) + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.style.transform = 'translateZ(0) rotate(' + (Math.random()*80-40) + 'deg)';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// attach to body so it can animate across the screen</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(petal);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// remove after animation completes</p>
+<p class="p1"><span class="Apple-converted-space">        </span>petal.addEventListener('animationend', ()=&gt; petal.remove());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// optional: play a soft simple sound (commented out because it requires audio file)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// const audio = new Audio('/sounds/popup.mp3'); audio.play().catch(()=&gt;{});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// support both click (desktop) and touchstart (mobile) with one handler</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleInteraction(e){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reveal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// keyboard accessibility: Enter or Space activates button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', handleInteraction);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('touchstart', handleInteraction, {passive:false});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener('keydown', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.key === 'Enter' || e.key === ' ') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reveal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Optional: automatically focus the button on load for immediate keyboard users</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('load', ()=&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(()=&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.focus({preventScroll:true});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
